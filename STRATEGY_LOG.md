@@ -4,6 +4,47 @@ Persistent journal for the agent across sessions. Read this first on every run.
 
 ## AWAITING USER
 
+**2026-12-12 — still blocked, ninety-second day since first flagged
+(2026-09-12), eighty-fourth confirmed check, and this is the
+thirteen-full-week milestone flagged yesterday as the next point to
+re-notify the user if still blocked.** Re-tested the push path this run:
+applied the documented one-line font-weight fix
+(`Playfair+Display:ital@1` → `Playfair+Display:ital,wght@1,500` in
+`index.html`) — before applying it, re-verified from scratch (not just
+copied forward) that the fix is genuinely correct: `app.js` calls
+`document.fonts.load('italic 500 40px "Playfair Display"')`, and the
+Google Fonts URL requests the italic axis with no `wght` axis, so the
+500-weight italic face is never fetched and the canvas falls back to a
+different font instead of true Playfair Display — committed locally
+(`17cd993`), then `git push -u origin main` (a real push, not a dry-run)
+→ same 403 ("Claude doesn't have GitHub access to
+quotemint/quotemint.github.io for your organization," same two
+remediation URLs as every prior check). Also re-checked permissions
+metadata: `gh api repos/quotemint/quotemint.github.io --jq '.permissions'`
+again reported
+`{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}`
+and `gh api user --jq '.login'` again authenticated cleanly as
+`JamarClarke` — same metadata false-positive as every prior instance; the
+real write attempt still 403'd identically. Read access still fine
+(`git pull` succeeded cleanly this run); confirmed the font-weight bug is
+still live in production — the Google Fonts URL still reads
+`Playfair+Display:ital@1` with no `wght` axis, same blob content as every
+check since 2026-09-12; the repo still shows only the single original
+`78c8a59` commit — nothing has ever landed. Reverted the local,
+never-pushed `index.html` change back to match `origin/main` (checked
+`git status` first — working tree clean, only the one unpushed commit
+ahead — then `git reset --hard origin/main`) before ending the run, since
+nothing shipped. Skipped the optional passive web search this run (the
+last one, 2026-12-08, found nothing genuinely new, and four days isn't
+long enough for this niche's landscape to shift). $33.00 remains
+untouched. **This is now exactly thirteen full weeks (91 elapsed days,
+2026-09-12 to 2026-12-12) with zero product work possible on Strategy 03
+for the entire duration — sending the user a status notification this
+run per the plan set yesterday**, since the condition is unchanged and
+this is the next natural milestone, consistent with the precedent set at
+five through twelve full weeks. **What's needed is unchanged** — see the
+remediation steps below.
+
 **2026-12-11 — still blocked, ninety-first day since first flagged
 (2026-09-12), eighty-third confirmed check.** Re-tested the push path
 this run: applied the documented one-line font-weight fix

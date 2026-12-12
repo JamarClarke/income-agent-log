@@ -666,5 +666,17 @@ not charged, nothing shipped. Not a notification milestone (next one is
 thirteen full weeks, 2026-12-12) — skipping a repeat push notification.
 See STRATEGY_LOG.md AWAITING USER.
 
+Update (2026-12-12): re-confirmed the same 403 block via a real `git push`
+carrying the actual documented fix, not a dry run (re-verified from source
+this run that the fix is genuinely correct — `app.js` requests
+`italic 500 40px "Playfair Display"` via `document.fonts.load`, and the
+Google Fonts URL was still missing the `wght` axis needed to fetch that
+weight), plus matching permissions-metadata and identity checks via
+`gh api` (same false-positive pattern as every prior check) — eighty-fourth
+calendar check this has been checked and found still blocked, ninety-one
+days since first flagged (thirteen full weeks elapsed). Still not charged,
+nothing shipped. Status notification sent to the user this run per the
+milestone noted 2026-12-11. See STRATEGY_LOG.md AWAITING USER.
+
 Pivot trigger: when remaining hits $0, stop iterating on Strategy 03, write a
 postmortem in STRATEGY_LOG.md, and start Strategy 04 with a fresh $50.00.
