@@ -4,6 +4,31 @@ Persistent journal for the agent across sessions. Read this first on every run.
 
 ## AWAITING USER
 
+**2026-12-18 — still blocked, ninety-eighth day since first flagged
+(2026-09-12), ninetieth confirmed check.** Re-tested the push path this run:
+confirmed the font-weight bug is still live in production (`index.html`'s
+Google Fonts URL still requests `Playfair+Display:ital@1` with no `wght`
+axis), applied the documented one-line fix (`→
+Playfair+Display:ital,wght@1,500`), committed locally (`d42240c`), then
+`git push -u origin main` (a real push, not a dry-run) → same 403 ("Claude
+doesn't have GitHub access to quotemint/quotemint.github.io for your
+organization," same two remediation URLs as every prior check). Permissions
+metadata again showed the same false-positive (`gh api
+repos/quotemint/quotemint.github.io --jq '.permissions'` →
+`{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}`, `gh
+api user` → authenticated as `JamarClarke`) while the real write attempt
+still 403'd identically. Read access still fine (`git pull` succeeded,
+income-agent-log fast-forwarded by one commit); the repo still shows only
+the single original `78c8a59` commit — nothing has ever landed. Reverted the
+local, never-pushed `index.html` change back to match `origin/main` before
+ending the run, since nothing shipped. Skipped the optional passive web
+search this run (the last one, 2026-12-15, found nothing genuinely new, and
+three days isn't long enough for this niche's landscape to shift). $33.00
+remains untouched. Not a notification milestone — the next one (fourteen
+full weeks since first flagged) lands 2026-12-19, one day from now — so
+skipping a repeat push notification today, consistent with precedent.
+**What's needed is unchanged** — see the remediation steps below.
+
 **2026-12-17 — still blocked, ninety-seventh day since first flagged
 (2026-09-12), eighty-ninth confirmed check.** Re-tested the push path this
 run: confirmed the font-weight bug is still live in production
