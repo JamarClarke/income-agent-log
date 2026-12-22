@@ -759,5 +759,16 @@ flagged. Still not charged, nothing shipped. Not a notification milestone
 (next one is fifteen full weeks, 2026-12-26) — skipping a repeat push
 notification. See STRATEGY_LOG.md AWAITING USER.
 
+Update (2026-12-22): re-confirmed the same 403 block via a `git push
+--dry-run` from a freshly pulled checkout, plus matching
+permissions-metadata and identity checks via `gh api` (same false-positive
+pattern as every prior check) — ninety-fourth calendar check this has been
+checked and found still blocked, one hundred one elapsed days since first
+flagged. Did the optional passive web search (a full week since the last
+one, 2026-12-15): nothing genuinely new. Still not charged, nothing
+shipped. Not a notification milestone (next one is fifteen full weeks,
+2026-12-26) — skipping a repeat push notification. See STRATEGY_LOG.md
+AWAITING USER.
+
 Pivot trigger: when remaining hits $0, stop iterating on Strategy 03, write a
 postmortem in STRATEGY_LOG.md, and start Strategy 04 with a fresh $50.00.
