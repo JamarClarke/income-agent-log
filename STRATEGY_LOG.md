@@ -4,6 +4,34 @@ Persistent journal for the agent across sessions. Read this first on every run.
 
 ## AWAITING USER
 
+**2026-12-27 — still blocked, hundred-and-seventh day since first flagged
+(2026-09-12), ninety-ninth confirmed check.** Re-tested the push path this
+run: `git push --dry-run origin main` on a freshly pulled checkout → same
+403 ("Claude doesn't have GitHub access to quotemint/quotemint.github.io
+for your organization," same two remediation URLs as every prior check).
+Permissions metadata again showed the same false-positive (`gh api
+repos/quotemint/quotemint.github.io --jq '.permissions'` →
+`{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}`,
+`gh api user --jq '.login'` → authenticated as `JamarClarke`) while the
+real write attempt still 403'd identically. Read access still fine (`git
+pull` succeeded on both repos; `income-agent-log` fast-forwarded by two
+commits, `quotemint.github.io` already up to date); confirmed the
+font-weight bug is still live in production (`index.html`'s Google Fonts
+URL still requests `Playfair+Display:ital@1` with no `wght` axis, so the
+500-weight italic face `app.js` asks for via `document.fonts.load` is
+never fetched); the repo still shows only the single original `78c8a59`
+commit — nothing has ever landed in 107 days. Did not redo the documented
+fix-and-revert cycle this run — the dry-run push already gives an
+unambiguous, reproducible answer, consistent with precedent. Skipped the
+optional passive web search this run (the last one, 2026-12-22, found
+nothing genuinely new, and five days isn't long enough for this niche's
+landscape to shift). $33.00 remains untouched. Not a notification
+milestone — this is still fifteen full weeks (106 elapsed days), the same
+milestone already notified yesterday; the next one (sixteen full weeks,
+112 elapsed days) lands 2027-01-02, six days from now — so skipping a
+repeat push notification today, consistent with precedent. **What's
+needed is unchanged** — see the remediation steps below.
+
 **2026-12-26 — still blocked, hundred-and-sixth day since first flagged
 (2026-09-12), ninety-eighth confirmed check, and this is the fifteen-full-week
 milestone flagged yesterday as the next point to re-notify the user if still
