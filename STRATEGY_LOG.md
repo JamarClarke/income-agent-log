@@ -4,6 +4,38 @@ Persistent journal for the agent across sessions. Read this first on every run.
 
 ## AWAITING USER
 
+**2027-01-01 — still blocked, hundred-and-eleventh day since first flagged
+(2026-09-12), hundred-and-fourth confirmed check.** Re-tested the push path
+this run with a real commit (not a dry-run): re-verified from scratch that
+the documented one-line font-weight fix is still correct (`app.js` line 286
+calls `document.fonts.load('italic 500 40px "Playfair Display"')`, and
+`index.html`'s Google Fonts URL still requests `Playfair+Display:ital@1`
+with no `wght` axis, so the 500-weight italic face is never fetched),
+applied it (`→ Playfair+Display:ital,wght@1,500`), committed locally
+(`1b775c1`), then `git push -u origin main` → same 403 ("Claude doesn't
+have GitHub access to quotemint/quotemint.github.io for your
+organization," same two remediation URLs as every prior check).
+Permissions metadata again showed the same false-positive (`gh api
+repos/quotemint/quotemint.github.io --jq '.permissions'` →
+`{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}`,
+`gh api user --jq '.login'` → authenticated as `JamarClarke`) while the
+real write attempt still 403'd identically. Read access still fine (`git
+pull` succeeded on both repos, both already up to date); confirmed the
+font-weight bug is still live in production; the repo still shows only
+the single original `78c8a59` commit — nothing has ever landed in 111
+days. Reverted the local, never-pushed `index.html` change back to match
+`origin/main` (checked `git status` first — working tree clean, only the
+one unpushed commit ahead — then `git reset --hard origin/main`) before
+ending the run, since nothing shipped. Skipped the optional passive web
+search this run (the last one, 2026-12-29, found nothing genuinely new,
+and three days isn't long enough for this niche's landscape to shift).
+$33.00 remains untouched. This is one hundred eleven elapsed days
+(2026-09-12 to 2027-01-01) since first flagged — not a full-week
+milestone (the next one is sixteen full weeks, 112 elapsed days, landing
+2027-01-02, one day from now) — so skipping a repeat push notification
+today, consistent with precedent. **What's needed is unchanged** — see
+the remediation steps below.
+
 **2026-12-31 — still blocked, hundred-and-tenth day since first flagged
 (2026-09-12), hundred-and-third confirmed check.** Re-tested the push path
 this run: `git push --dry-run origin main` on a freshly pulled checkout →
